@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operational Dashboard - Balochistan Distribution Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- jsPDF and AutoTable -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="bg-[#0d1117] text-[#e6edf3]">
+
+    <!-- Background Orbs -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-[#0d1117]/85 backdrop-blur-md z-50 flex items-center justify-center">
+        <div class="flex flex-col items-center gap-4">
+            <div class="w-12 h-12 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-cyan-400 font-bold text-xs tracking-widest animate-pulse font-outfit-heading">SYNCING DATA SHEETS...</p>
+        </div>
+    </div>
+
+    <!-- Layout Shell -->
+    <div class="app-shell">
+
+        <!-- Collapsible Sidebar Navigation -->
+        <aside class="sidebar">
+            <!-- Brand Logo -->
+            <div class="sidebar-logo-wrap">
+                <div class="sidebar-icon-logo">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    </svg>
+                </div>
+                <span class="sidebar-brand font-outfit-heading">Balochistan Hub</span>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-item active">
+                    <div class="sidebar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    </div>
+                    <span class="sidebar-label">Dashboard Overview</span>
+                </a>
+                <a href="inventory.html" class="sidebar-item">
+                    <div class="sidebar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <span class="sidebar-label">Inventory Log</span>
+                </a>
+                <a href="sales.html" class="sidebar-item">
+                    <div class="sidebar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </div>
+                    <span class="sidebar-label">Sales Tracker</span>
+                </a>
+                <a href="logistics.html" class="sidebar-item">
+                    <div class="sidebar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    </div>
+                    <span class="sidebar-label">Logistics & Route</span>
+                </a>
+                <a href="catalog.html" class="sidebar-item">
+                    <div class="sidebar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </div>
+                    <span class="sidebar-label">Products Catalog</span>
+                </a>
+            </nav>
+
+            <!-- Global Action Entry Trigger -->
+            <div class="sidebar-action-wrap">
+                <button id="new-entry-btn" class="sidebar-action-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>New Entry</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Viewport Area -->
+        <main class="main-area">
+            
+            <!-- Top Sticky Navigation -->
+            <header class="top-nav">
+                <div>
+                    <h2 class="text-sm font-bold tracking-widest text-[#8b949e] uppercase font-outfit-heading">Overview</h2>
+                    <h1 class="text-lg font-bold text-[#e6edf3] font-serif-title">Executive Command Center</h1>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <!-- Clock -->
+                    <div class="flex items-center gap-2.5 bg-[#161b22]/80 px-4 py-2 rounded-xl border border-gray-800/80">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span id="live-clock" class="text-xs font-semibold text-gray-300 font-mono">Loading time...</span>
+                    </div>
+                    
+                    <!-- PDF Export -->
+                    <button id="pdf-report-btn" class="btn-premium-outline px-4 py-2 text-xs font-bold transition flex items-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        Export Report
+                    </button>
+
+                    <!-- Connection Badge -->
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-glow-green"></span>
+                        <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Live</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Grid -->
+            <div class="p-8 flex flex-col gap-8">
+
+                <!-- Error Banner -->
+                <div id="error-banner" class="hidden card-glass border-rose-500/20 bg-rose-500/5 text-rose-400 p-4 rounded-xl flex items-center gap-3">
+                    <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    <p class="text-sm font-semibold">Local Excel Fallback active. Connect credentials.json to live sync Google Sheets.</p>
+                </div>
+
+                <!-- KPI Metric Grid -->
+                <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <!-- Valuation Card -->
+                    <div class="card-glass card-glass-hover relative overflow-hidden flex flex-col justify-between h-32">
+                        <div>
+                            <span class="text-[10px] text-[#8b949e] font-bold uppercase tracking-wider">Procurement Valuation</span>
+                            <h3 id="kpi-valuation" class="text-2xl font-bold text-white mt-1 font-serif-title">Rs. 0</h3>
+                        </div>
+                        <p class="text-[10px] text-gray-500 font-medium">Panjgur total wholesale stock value</p>
+                        <div class="absolute right-4 bottom-4 w-9 h-9 bg-blue-500/5 rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- Revenue Card -->
+                    <div class="card-glass card-glass-hover relative overflow-hidden flex flex-col justify-between h-32">
+                        <div>
+                            <span class="text-[10px] text-[#8b949e] font-bold uppercase tracking-wider">Total Sales Revenue</span>
+                            <h3 id="kpi-sales" class="text-2xl font-bold text-white mt-1 font-serif-title">Rs. 0</h3>
+                        </div>
+                        <p class="text-[10px] text-gray-500 font-medium">District Hub gross billing revenue</p>
+                        <div class="absolute right-4 bottom-4 w-9 h-9 bg-cyan-500/5 rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M12 16V5"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- Net Profit Card -->
+                    <div class="card-glass card-glass-hover relative overflow-hidden flex flex-col justify-between h-32">
+                        <div>
+                            <span class="text-[10px] text-[#8b949e] font-bold uppercase tracking-wider">Net Profit</span>
+                            <h3 id="kpi-profit" class="text-2xl font-bold text-emerald-400 mt-1 font-serif-title">Rs. 0</h3>
+                        </div>
+                        <p class="text-[10px] text-gray-500 font-medium">Hub revenue minus wholesale cost</p>
+                        <div class="absolute right-4 bottom-4 w-9 h-9 bg-emerald-500/5 rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- Active Shipments Card -->
+                    <div class="card-glass card-glass-hover relative overflow-hidden flex flex-col justify-between h-32">
+                        <div>
+                            <span class="text-[10px] text-[#8b949e] font-bold uppercase tracking-wider">Cargo Transit</span>
+                            <h3 id="kpi-shipments" class="text-2xl font-bold text-white mt-1 font-serif-title">0</h3>
+                        </div>
+                        <p class="text-[10px] text-gray-500 font-medium">Active Panjgur-to-Hub loads</p>
+                        <div class="absolute right-4 bottom-4 w-9 h-9 bg-amber-500/5 rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Visual Analytics Grid -->
+                <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Line Chart: Sales Trends -->
+                    <div class="card-glass flex flex-col gap-4">
+                        <div>
+                            <h3 class="text-sm font-bold text-[#e6edf3] font-serif-title">Sales & Profit Timeline</h3>
+                            <p class="text-xs text-[#8b949e]">Revenue progression compared to net profit margins</p>
+                        </div>
+                        <div class="h-64 relative">
+                            <canvas id="salesTrendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Bar Chart: Inventory stock level -->
+                    <div class="card-glass flex flex-col gap-4">
+                        <div>
+                            <h3 class="text-sm font-bold text-[#e6edf3] font-serif-title">Master Inventory Level</h3>
+                            <p class="text-xs text-[#8b949e]">Total remaining stock balances of catalog products</p>
+                        </div>
+                        <div class="h-64 relative">
+                            <canvas id="stockLevelChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Sales Table -->
+                <section class="card-glass">
+                    <div class="mb-6">
+                        <h3 class="text-sm font-bold text-[#e6edf3] font-serif-title">Recent Showroom Sales</h3>
+                        <p class="text-xs text-[#8b949e]">Latest transactions registered from District Hub showroom</p>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full table-glass">
+                            <thead>
+                                <tr class="text-xs text-gray-500 text-left uppercase font-bold border-b border-gray-800/80">
+                                    <th class="px-6 py-3">Trans ID</th>
+                                    <th class="px-6 py-3">Sold Date</th>
+                                    <th class="px-6 py-3">Product Item</th>
+                                    <th class="px-6 py-3 text-right">Sold Qty</th>
+                                    <th class="px-6 py-3 text-right">Revenue</th>
+                                    <th class="px-6 py-3 text-right">Net Profit</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-sales-tbody">
+                                <tr>
+                                    <td colspan="6" class="text-center py-8 text-gray-500 font-semibold">Loading dashboard logs...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Global Interactive Entry Modal -->
+    <div id="entry-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 items-center justify-center hidden">
+        <div class="card-glass w-full max-w-lg p-8 flex flex-col gap-6 border-cyan-500/30 page-fade-in mx-4">
+            
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between border-b border-gray-800/80 pb-4">
+                <div>
+                    <h3 class="text-md font-bold text-white font-serif-title">New Operational Entry</h3>
+                    <p class="text-xs text-[#8b949e]">Log procurement, sale, or shipment records directly to the sheets</p>
+                </div>
+                <button id="close-modal-btn" class="text-gray-500 hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Form Body -->
+            <form id="entry-form" class="flex flex-col gap-5">
+                <!-- Dropdown Form Selector -->
+                <div class="flex flex-col gap-2">
+                    <label for="form-type-select" class="text-xs text-gray-500 font-bold uppercase tracking-wider">Transaction Type</label>
+                    <select id="form-type-select" class="glass-input w-full font-semibold">
+                        <option value="procurement">Log Panjgur Purchase (Procurement)</option>
+                        <option value="sale" selected>Log Hub Sale (Sales Log)</option>
+                        <option value="shipment">Log Logistics Cargo (Logistics Track)</option>
+                    </select>
+                </div>
+
+                <!-- 1. Procurement Form Fields -->
+                <div id="procurement-form-fields" class="hidden flex flex-col gap-4">
+                    <div class="flex flex-col gap-2">
+                        <label for="procurement-product-select" class="text-xs text-gray-400 font-bold">Select Master Product</label>
+                        <select id="procurement-product-select" class="glass-input w-full"></select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="procurement-qty" class="text-xs text-gray-400 font-bold">Purchase Quantity</label>
+                            <input type="number" id="procurement-qty" min="1" step="any" placeholder="e.g. 10" class="glass-input w-full">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="procurement-cost" class="text-xs text-gray-400 font-bold">Unit Wholesale Cost (PKR)</label>
+                            <input type="number" id="procurement-cost" min="1" step="any" placeholder="e.g. 1000" class="glass-input w-full">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Sale Form Fields -->
+                <div id="sale-form-fields" class="flex flex-col gap-4">
+                    <div class="flex flex-col gap-2">
+                        <label for="sale-product-select" class="text-xs text-gray-400 font-bold">Select Product Sold</label>
+                        <select id="sale-product-select" class="glass-input w-full"></select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="sale-qty" class="text-xs text-gray-400 font-bold">Selling Quantity</label>
+                            <input type="number" id="sale-qty" min="1" step="any" required placeholder="e.g. 5" class="glass-input w-full">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="sale-price" class="text-xs text-gray-400 font-bold">Selling Price Unit (PKR)</label>
+                            <input type="number" id="sale-price" min="1" step="any" required placeholder="e.g. 1500" class="glass-input w-full">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="sale-customer" class="text-xs text-gray-400 font-bold">Customer Name</label>
+                        <input type="text" id="sale-customer" placeholder="Walk-in Customer" class="glass-input w-full">
+                    </div>
+                </div>
+
+                <!-- 3. Shipment Form Fields -->
+                <div id="shipment-form-fields" class="hidden flex flex-col gap-4">
+                    <div class="flex flex-col gap-2">
+                        <label for="shipment-product-select" class="text-xs text-gray-400 font-bold">Cargo Product Reference</label>
+                        <select id="shipment-product-select" class="glass-input w-full"></select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="shipment-qty" class="text-xs text-gray-400 font-bold">Transit Quantity</label>
+                            <input type="number" id="shipment-qty" min="1" step="any" placeholder="e.g. 20" class="glass-input w-full">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="shipment-cost" class="text-xs text-gray-400 font-bold">Transport Cost (PKR)</label>
+                            <input type="number" id="shipment-cost" min="0" step="any" placeholder="e.g. 3500" class="glass-input w-full">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="shipment-driver" class="text-xs text-gray-400 font-bold">Driver Name</label>
+                        <input type="text" id="shipment-driver" placeholder="e.g. Ghulam Qadir" class="glass-input w-full">
+                    </div>
+                </div>
+
+                <!-- Modal Action Buttons -->
+                <div class="flex items-center justify-end gap-3 mt-4 pt-4 border-t border-gray-800/80">
+                    <button type="button" id="close-modal-btn-2" onclick="document.getElementById('entry-modal').classList.add('hidden')" class="px-5 py-2 rounded-xl font-bold text-xs text-gray-500 hover:text-white transition">Cancel</button>
+                    <button type="submit" class="btn-premium-cyan px-6 py-2.5 text-xs">Save Transaction</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Controller Script -->
+    <script src="app.js"></script>
+</body>
+</html>
